@@ -23,7 +23,8 @@ API used by website
 * **Success Response:**
   
   * **Code:** 200
-    **Content:** ::
+  * **Content:** ::
+
        {
 	   "MessageType": 2,
 	   "Message": null,
@@ -88,7 +89,8 @@ API used by website
 * **Error Response:**
 
   * **Code:** 200
-    **Content:**      ::
+  * **Content:** ::
+
      {
 	 "MessageType": 2,
 	 "Message": null,
@@ -129,7 +131,8 @@ API used by website
 * **Success Response:**
   
   * **Code:** 200
-    **Content:** ::
+  * **Content:** ::
+
 	      <ServiceResultOfArrayOfUpdateStationd2PbYAiG
 		      xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
 		      xmlns="http://schemas.datacontract.org/2004/07/SolBox.Rail.Api.OM">
@@ -302,7 +305,8 @@ API used by website
 * **Error Response:**
 
   * **Code:** 400 BAD REQUEST
-    **Content:** ::
+  * **Content:** ::
+
 	<Error>
 		<Message>The request is invalid.</Message>
 	</Error>
@@ -326,7 +330,8 @@ API used by website
 * **Success Response:**
   
   * **Code:** 200
-    **Content:** ::
+  * **Content:** ::
+
        {
 	   "VersionId": 58,
 	   "ContentVersionId": 1,
@@ -362,13 +367,14 @@ API used by website
 * **Success Response:**
   
   * **Code:** 200
-    **Content:** ::
+  * **Content:**
 
  
 * **Error Response:**
 
   * **Code:** 404 Not Found
-    **Content:** ::
+  * **Content:** ::
+
 	  <Error>
 		  <Message>
 	  No HTTP resource was found that matches the request URI 'https://www.rail.co.il/apiinfo/api/taarif/GetInfo'.
@@ -398,7 +404,8 @@ API used by Android application
 * **Success Response:**
   
   * **Code:** 200
-    **Content:** ::
+  * **Content:** ::
+
      {
 	   "Stations": {
 	       "Station": [{
@@ -449,7 +456,8 @@ API used by Android application
 * **Success Response:**
 
   * **Code:** 200
-    **Content:** ::
+  * **Content:** ::
+
 	      {
 		  "LUZ": {
 		      "@xmlns": "",
@@ -630,7 +638,8 @@ API used by Android application
 * **Error Response:**
 
   * **Code:** 200 OK
-    **Content:** ::
+  * **Content:** ::
+
      {
 	 "Error": {
 	     "@xmlns": "",
