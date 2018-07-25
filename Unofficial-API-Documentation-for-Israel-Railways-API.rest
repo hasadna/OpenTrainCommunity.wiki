@@ -5,7 +5,7 @@ API used by website
 
 * **URL**
 
-  <apiinfo/api/Plan/GetRoutes>
+  `apiinfo/api/Plan/GetRoutes`
 
 * **Method:**
 
@@ -22,7 +22,7 @@ API used by website
 
 * **Success Response:**
   
-  * **Code:** 200 <br />
+  * **Code:** 200
     **Content:** ::
        {
 	   "MessageType": 2,
@@ -87,7 +87,7 @@ API used by website
 
 * **Error Response:**
 
-  * **Code:** 200 <br />
+  * **Code:** 200
     **Content:**      ::
      {
 	 "MessageType": 2,
@@ -105,8 +105,7 @@ API used by website
    (long list of train stations)
 
 * **Sample Call:**
-
-    Example: `https://www.rail.co.il/apiinfo/api/Plan/GetRoutes?OId=2300&TId=3600&Date=20180724&Hour=1830`
+    `https://www.rail.co.il/apiinfo/api/Plan/GetRoutes?OId=2300&TId=3600&Date=20180724&Hour=1830`
 
 * **Notes:**
 
@@ -115,7 +114,7 @@ API used by website
 
 * **URL**
 
- apiinfo/api/Info/GeneralUpdates
+  `apiinfo/api/Info/GeneralUpdates`
 
 * **Method:**
   
@@ -129,7 +128,7 @@ API used by website
 
 * **Success Response:**
   
-  * **Code:** 200 <br />
+  * **Code:** 200
     **Content:** ::
 	      <ServiceResultOfArrayOfUpdateStationd2PbYAiG
 		      xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
@@ -302,14 +301,14 @@ API used by website
 
 * **Error Response:**
 
-  * **Code:** 400 BAD REQUEST<br />
+  * **Code:** 400 BAD REQUEST
     **Content:** ::
 	<Error>
 		<Message>The request is invalid.</Message>
 	</Error>
 
 * **Sample Call:**
-    Example: `https://rail.co.il/apiinfo/api/Info/GeneralUpdates`
+    `https://rail.co.il/apiinfo/api/Info/GeneralUpdates`
 
 * **Notes:**
 
@@ -317,7 +316,8 @@ API used by website
 ----
 
 * **URL**
-   `apiinfo/api/taarif/CheckActiveVersion`
+
+  `apiinfo/api/taarif/CheckActiveVersion`
 
 * **Method:**
   
@@ -325,7 +325,7 @@ API used by website
 
 * **Success Response:**
   
-  * **Code:** 200 <br />
+  * **Code:** 200
     **Content:** ::
        {
 	   "VersionId": 58,
@@ -337,19 +337,17 @@ API used by website
 * **Error Response:**
 
 * **Sample Call:**
-
-    Example: `https://www.rail.co.il/apiinfo/api/taarif/CheckActiveVersion`
+    `https://www.rail.co.il/apiinfo/api/taarif/CheckActiveVersion`
 
 * **Notes:**
 
 
 **Title**
 ----
-  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
 
 * **URL**
 
-    `apiinfo/api/taarif/GetInfo`
+  `apiinfo/api/taarif/GetInfo`
 
 * **Method:**
   
@@ -363,13 +361,13 @@ API used by website
 
 * **Success Response:**
   
-  * **Code:** 200 <br />
+  * **Code:** 200
     **Content:** ::
 
  
 * **Error Response:**
 
-  * **Code:** 404 Not Found<br />
+  * **Code:** 404 Not Found
     **Content:** ::
 	  <Error>
 		  <Message>
@@ -378,7 +376,271 @@ API used by website
 	  </Error>
 
 * **Sample Call:**
+    `https://www.rail.co.il/apiinfo/api/taarif/GetInfo?VersionId=58`
 
-  Example: `https://www.rail.co.il/apiinfo/api/taarif/GetInfo?VersionId=58`
+* **Notes:**
+
+----------
+
+API used by Android application
+
+**Stations**
+----
+
+* **URL**
+
+  `/rail/v01/Stationsv2/`
+
+* **Method:**
+  
+  `GET`
+  
+* **Success Response:**
+  
+  * **Code:** 200
+    **Content:** ::
+     {
+	   "Stations": {
+	       "Station": [{
+		   "DescriptionArb": "",
+		   "ArbName": "وفاكيم",
+		   "StationId": "9700",
+		   "DescriptionHe": "אופקים",
+		   "DescriptionEn": "OFKM",
+		   "InterChangeStation": "2",
+		   "StationKind": "1",
+		   "Parking": "2",
+		   "ParkingPay": "1",
+		   "Handicap": "2",
+		   "EngName": "Ofakim",
+		   "Location": {
+		       "Latitude": 31.321891,
+		       "Longitude": 34.633948
+		   }
+	       },....
+	    }]
+	   }
+
+* **Sample Call:**
+   `http://191.233.107.3/rail/v01/Stationsv2/`
+
+* **Notes:**
+
+
+
+**schedule**
+----
+
+* **URL**
+
+  `/rail/v01/schedulev2/?&origin=2300&destination=3600&date=25/07/2018%2000:00&hours=12`
+
+* **Method:**
+  
+  `GET`
+
+*  **Required:**
+
+   `origin=[integer]`
+   `destination=[integer]`
+   `date=[integer]`
+   `hours=[integer]`
+
+* **Success Response:**
+
+  * **Code:** 200
+    **Content:** ::
+	      {
+		  "LUZ": {
+		      "@xmlns": "",
+		      "Details": {
+			  "Origin": "2300",
+			  "Destination": "3600",
+			  "Date": "25/07/2018 00:00:00",
+			  "LastUpdateTime": "03/07/2018 07:10:42",
+			  "Hours": "0"
+		      },
+		      "SugKav": "P",
+		      "SugKavDesc": "פרברי",
+		      "Directs": {
+			  "Direct": [{
+			      "train": {
+				  "Trainno": "8425",
+				  "OrignStation": "2300",
+				  "DestinationStation": "3600",
+				  "DestPlatform": "2",
+				  "ArrivalTime": "25/07/2018 02:02:00",
+				  "DepartureTime": "25/07/2018 01:14:00",
+				  "StopStations": {
+				      "Station": [{
+					  "StationId": "2800",
+					  "ArrivalTime": "25/07/2018 01:32:00",
+					  "DepartureTime": "25/07/2018 01:32:00",
+					  "Platform": "1"
+				      }, {
+					  "StationId": "3100",
+					  "ArrivalTime": "25/07/2018 01:39:00",
+					  "DepartureTime": "25/07/2018 01:39:00",
+					  "Platform": "1"
+				      }, {
+					  "StationId": "3300",
+					  "ArrivalTime": "25/07/2018 01:46:00",
+					  "DepartureTime": "25/07/2018 01:46:00",
+					  "Platform": "1"
+				      }, {
+					  "StationId": "3500",
+					  "ArrivalTime": "25/07/2018 01:56:00",
+					  "DepartureTime": "25/07/2018 01:56:00",
+					  "Platform": "4"
+				      }]
+				  },
+				  "LineNumber": "2",
+				  "Route": "1",
+				  "WagonType": "0",
+				  "Midnight": "0",
+				  "Handicap": "1",
+				  "DirectTrain": "0",
+				  "TrainParvariBenironi": "P",
+				  "ReservedSeat": "0",
+				  "Platform": "1",
+				  "IsSamePlatformIsland": null
+			      }
+			  }, ...]
+			  }
+		      },
+		      "Times": {
+			  "Start": "25/07/2018 05:02:29.264",
+			  "End": "25/07/2018 05:02:33.484",
+			  "Diff": "4.220"
+		      },
+		      "TSD": {
+			  "Train": [{
+			      "@num": "8425",
+			      "Station": [{
+				  "@Num": "1840",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "00:30",
+				  "@Platform": "2"
+			      }, {
+				  "@Num": "1820",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "00:38",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "1400",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "00:50",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "2100",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:03",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "2300",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:14",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "2800",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:32",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "3100",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:39",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "3300",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:46",
+				  "@Platform": "1"
+			      }, {
+				  "@Num": "3500",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "01:56",
+				  "@Platform": "4"
+			      }, {
+				  "@Num": "3600",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "02:02",
+				  "@Platform": "2"
+			      }, {
+				  "@Num": "3700",
+				  "@Omes": "",
+				  "@Shmurim": "",
+				  "@Time": "02:09",
+				  "@Platform": "2"
+			      }]
+			  }, ...]
+			  }]
+		      },
+		      "Messages": null,
+		      "AverageTime": "01:18:00",
+		      "Rates": {
+			  "Rate": [{
+			      "PriceCode": "0",
+			      "PassangerType": "1",
+			      "PassangerTypeText": "כללי",
+			      "TicketType": "1",
+			      "TicketTypeText": "כוון אחד",
+			      "Tariff": "27.5",
+			      "PassangerTypeTextEN": "Adult",
+			      "TicketTypeTextEN": "Single",
+			      "PassangerTypeTextARB": "بالغ",
+			      "TicketTypeTextARB": "اتجاه واحد"
+			  }, ...]
+		      },
+		      "Delays": {
+			  "Delay": [{
+			      "Date": "20180725",
+			      "Time": "082642",
+			      "Train": "105",
+			      "Min": "0024",
+			      "Station": "2800"
+			  }, ...]
+		      },
+		      "TPS": {
+			  "TP": [{
+			      "#whitespace": ["\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                            ", "\n                                                          "],
+			      "Trainno": "105",
+			      "CurLastStation": "2800",
+			      "NextStation": "3600",
+			      "DifMin": "0024",
+			      "DifType": "DELAY",
+			      "TotKr": "007",
+			      "SugNid": "DD",
+			      "StopPoint": "ג"
+			  }, ...]
+		      }
+		  }
+	      }
+
+* **Error Response:**
+
+  * **Code:** 200 OK
+    **Content:** ::
+     {
+	 "Error": {
+	     "@xmlns": "",
+	     "ErrorId": "3",
+	     "Description": "המערכת אינה מציגה לוח זמנים לתאריך שחלף",
+	     "Exception": null
+	 }
+     }
+
+* **Sample Call:**
+    `http://191.233.107.3/rail/v01/schedulev2/?&origin=2300&destination=3600&date=25/07/2018%2000:00&hours=12`
 
 * **Notes:**
