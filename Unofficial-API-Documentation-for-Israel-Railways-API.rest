@@ -125,10 +125,8 @@ The matter is slightly complicated since the `site <https://rail.co.il>`_ uses H
     `https://www.rail.co.il/apiinfo/api/Plan/GetRoutes?OId=2300&TId=3600&Date=20180724&Hour=1830`
 
 * **Notes**
-.. _api-params:
 
-
-Possible values for various keys of interest ::
+Possible values for various _`keys` of interest ::
 
 	Shmurim "N", "Y", ""
 	StopPoint "ב", "ג", "ד"
@@ -703,4 +701,4 @@ Install `tPacketCapture <https://play.google.com/store/apps/details?id=jp.co.tao
     `http://191.233.107.3/rail/v01/schedulev2/?&origin=2300&destination=3600&date=25/07/2018%2000:00&hours=12`
 
 * **Notes**
-See above regarding api-params_
+See above regarding understanding the keys_ in the mobile API
