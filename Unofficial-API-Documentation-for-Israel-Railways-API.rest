@@ -29,66 +29,77 @@ The matter is slightly complicated since the `site <https://rail.co.il>`_ uses H
   * **Code** 200
   * **Content** ::
 
-       {
-	   "MessageType": 2,
-	   "Message": null,
-	   "Data": {
-	       "Error": null,
-	       "Details": {
-		   "Origin": "2300",
-		   "Destination": "2200",
-		   "Date": "24/07/2018 00:00:00",
-		   "SugKav": "P",
-		   "Hour": "0"
-	       },
-	       "StartIndex": 30,
-	       "Routes": [{
-		   "Train": [{
-		       "Trainno": "420",
-		       "OrignStation": "2300",
-		       "DestinationStation": "2200",
-		       "ArrivalTime": "24/07/2018 17:47:00",
-		       "DepartureTime": "24/07/2018 17:40:00",
-		       "StopStations": [],
-		       "LineNumber": "73201840",
-		       "Route": "1",
-		       "Midnight": false,
-		       "Handicap": true,
-		       "DirectTrain": false,
-		       "TrainParvariBenironi": null,
-		       "ReservedSeat": true,
-		       "Platform": "1",
-		       "DestPlatform": "1"
-		   }],
-		   "IsExchange": false,
-		   "EstTime": "00:07:00"
-	       }, ....],
-	       "BeforeRoutes": null,
-	       "Rates": [],
-	       "Delays": [],
-	       "TrainPositions": [{
-		   "CurrentStation": 2300,
-		   "DifMin": 3,
-		   "NextStation": 2200,
-		   "TrainNumber": 122,
-		   "DifType": "DELAY",
-		   "TotalKronot": "009",
-		   "SugNayad": "SIM",
-		   "StopPoint": "ד"
-	       }, ...],
-	       "Omasim": [{
-		   "TrainNumber": 134,
-		   "Stations": [{
-		       "StationNumber": 400,
-		       "OmesPercent": 0.055,
-		       "Shmurim": "Y",
-		       "Time": "22:20",
-		       "Platform": 4
-		   }, ...]
-	       }, 
-	       ]
-	   }
-       }
+	{
+	    "MessageType": 2,
+	    "Message": null,
+	    "Data": {
+		"Error": null,
+		"Details": {
+		    "Origin": "4900",
+		    "Destination": "3700",
+		    "Date": "02/08/2018 00:00:00",
+		    "SugKav": "P",
+		    "Hour": "0"
+		},
+		"StartIndex": 0,
+		"Routes": [{
+		    "Train": [{
+			"Trainno": "254",
+			"OrignStation": "4900",
+			"DestinationStation": "3700",
+			"ArrivalTime": "02/08/2018 14:00:00",
+			"DepartureTime": "02/08/2018 13:52:00",
+			"StopStations": [{
+			    "StationId": "4600",
+			    "ArrivalTime": "02/08/2018 13:56:00",
+			    "DepartureTime": "02/08/2018 13:56:00",
+			    "Platform": "1"
+			}],
+			"LineNumber": "59002800",
+			"Route": "4",
+			"Midnight": false,
+			"Handicap": true,
+			"DirectTrain": false,
+			"TrainParvariBenironi": null,
+			"ReservedSeat": false,
+			"Platform": "1",
+			"DestPlatform": "2"
+		    }],
+		    "IsExchange": false,
+		    "EstTime": "00:08:00"
+		},...],
+		"BeforeRoutes": null,
+		"Rates": [],
+		"Delays": [{
+		    "Station": "3100",
+		    "Date": "20180802",
+		    "Time": "141755",
+		    "Train": "252",
+		    "Min": "0006"
+		}],
+		"TrainPositions": [{
+		    "CurrentStation": 1220,
+		    "DifMin": 5,
+		    "NextStation": 1400,
+		    "TrainNumber": 114,
+		    "DifType": "DELAY",
+		    "TotalKronot": "009",
+		    "SugNayad": "SIM",
+		    "StopPoint": "ד"
+		}, ...],
+		"Omasim": [{
+		    "TrainNumber": 696,
+		    "Stations": [{
+			"StationNumber": 7320,
+			"OmesPercent": 0.0775,
+			"Shmurim": "N",
+			"Time": "22:19",
+			"Platform": 0
+		    },...]
+		},...]
+		}]
+	    }
+	}
 
 * **Error Response**
 
@@ -114,6 +125,36 @@ The matter is slightly complicated since the `site <https://rail.co.il>`_ uses H
     `https://www.rail.co.il/apiinfo/api/Plan/GetRoutes?OId=2300&TId=3600&Date=20180724&Hour=1830`
 
 * **Notes**
+
+.. _api-params:
+Possible values for various keys of interest ::
+
+	Shmurim "N", "Y", ""
+	StopPoint "ב", "ג", "ד"
+	SugNayad "DD", "SIM", "PP" (in mobile API: key is SugNid)
+	DifType "DELAY", "", "AHEAD" (in mobile API: null instead of "")
+	IsExchange true, false (only website API)
+	ReservedSeat website API: true, false, mobile API: "0", "1"
+	Midnight website API: true, false, mobile API: "0", "1"
+	Handicap website API: true, false, mobile API: "0", "1"
+	DirectTrain website API: true, false, mobile API: "0", "1"
+	SugKav: B (intercity)...P (local)..
+	TrainParvariBenironi: always null in Website API; P (local) or B (intercity) in mobile API
+
+Some definitions ::
+
+	OrignStation: Where the user begins his journey
+	DestinationStation: Where the user ends his journey
+	StopStations: list of stations between the OrignStation and DestinationStation to be visited on this Trainno
+	DirectTrain: Unclear if this parameter is meaningful -- API seems to return LineNumber X as always having the same value for DirectTrain. That is, regardless of whether more or less stops are visited from start to end, all variations of the same LineNumber will have the same value for DirectTrain.
+	IsExchange: Whether the rider is expected to switch trains for this given journey
+	LineNumber: Concatenation of a train's start and end stations
+	Trainno: a LineNumber, starting at a specific time of day; unique to a given 24 hour period
+	Example: Linenumber 23001840 starts at 2300 (Hof HaCarmel) and ends at 1840 (Carmiel). Trainnos that are part of Linenumber 23001840: 440 (6:17 from Hof HaCarmel), 442 (6:57 from Hof HaCarmel), 444 (7:57 from Hof HaCarmel)...
+	Route: The meaning of this is unclear. For instance, Trainno 603 and Trainno 607 have the same LineNumber, visit the same exact stations, and do not have any discernible difference aside from their initial start time, and yet they have different Routes (13, 7).
+
+	Changing 'Hour=' parameter in the website API URL simply changes value for 'StartIndex' (which result should be used), but the API always returns a full day's results
+
 
 **GeneralUpdates**
 ----
@@ -661,3 +702,4 @@ Install `tPacketCapture <https://play.google.com/store/apps/details?id=jp.co.tao
     `http://191.233.107.3/rail/v01/schedulev2/?&origin=2300&destination=3600&date=25/07/2018%2000:00&hours=12`
 
 * **Notes**
+See above regarding api-params_
