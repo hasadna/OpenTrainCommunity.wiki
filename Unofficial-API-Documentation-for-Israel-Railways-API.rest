@@ -125,8 +125,9 @@ The matter is slightly complicated since the `site <https://rail.co.il>`_ uses H
     `https://www.rail.co.il/apiinfo/api/Plan/GetRoutes?OId=2300&TId=3600&Date=20180724&Hour=1830`
 
 * **Notes**
-
 .. _api-params:
+
+
 Possible values for various keys of interest ::
 
 	Shmurim "N", "Y", ""
